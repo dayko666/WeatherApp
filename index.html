@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="assets/logo.png" />
+</head>
+<body data-theme="dark">
+  <div class="app fade-in">
+    <header class="header">
+      <div class="title-box">
+        <div class="title">⛅ Weather App</div>
+        <div class="subtitle" data-i="subtitle">Текущая погода и прогноз</div>
+      </div>
+      <select id="lang-select" class="lang-select">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+      </select>
+    </header>
+    <form id="search-form" class="search">
+      <input
+        id="city-input"
+        type="text"
+        data-i-placeholder="cityPlaceholder"
+        placeholder="Введите город"
+        autocomplete="off"/>
+      <button type="submit" class="btn-primary" data-i="find">Найти</button>
+    </form>
+    <div class="toolbar">
+      <button id="use-location-btn" class="btn-ghost" data-i="myLocation">
+        Мое местоположение
+      </button>
+      <div id="status" class="status"></div>
+    </div>
+    <div id="loader" class="loader"></div>
+    <div id="history" class="history"></div>
+    <div id="weather-card" class="weather-card">
+      <div class="weather-main-row">
+        <div>
+          <div class="city-line">
+            <span id="city-name"></span>
+            <span id="country-code" class="country-tag"></span>
+          </div>
+          <div id="updated-time" class="updated-time"></div>
+        </div>
+        <div class="temp-block">
+          <div class="temp-main"><span id="temp-main"></span>°C</div>
+          <div class="temp-feels">
+            <span data-i="feels">Ощущается как</span>
+            <span> </span>
+            <span id="temp-feels"></span>°C
+          </div>
+        </div>
+      </div>
+      <div class="weather-description">
+        <img id="weather-icon" class="icon" />
+        <span id="weather-text"></span>
+      </div>
+      <div class="weather-extra">
+        <div class="stat">
+          <div class="stat-label" data-i="humidity">Влажность</div>
+          <div class="stat-value"><span id="humidity"></span>%</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i="wind">Ветер</div>
+          <div class="stat-value"><span id="wind-speed"></span> м/с</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label" data-i="pressure">Давление</div>
+          <div class="stat-value"><span id="pressure"></span> гПа</div>
+        </div>
+      </div>
+      <h3 class="forecast-title" data-i="forecast">Прогноз на 5 дней</h3>
+      <div id="forecast" class="forecast"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
